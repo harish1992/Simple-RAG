@@ -1,0 +1,8 @@
+atlassian-python-api
+xmltojson
+markdownify
+langchain
+langchain-chroma
+langchain-ollama
+langchain_text_splitters
+dotenv
