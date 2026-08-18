@@ -20,13 +20,23 @@ Step 2: Install all the requirements
 cd SimpleRAG && pip3 install -r requirements.txt
 ```
 
-Step 3: Install ollama
+Step 3: Create .env file in simpleRAG folder with following details
+
+```
+CONFLUENCE_URL=<confluence url>
+USER_NAME='<your user name>'
+API_TOKEN='<Confluence API token>'
+TITLE="<PAGE title>"
+SPACE="<YOUR CONFLUENCE SPACE>"
+```
+
+Step 4: Install ollama
 ```
 curl -fsSL https://ollama.com/install.sh | sh
 ollama pull llama3.2:3b
 ```
 
-Step 4: run the read_conf.py
+Step 5: run the read_conf.py
 
 ```
 python3 read_conf.py
