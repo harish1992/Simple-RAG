@@ -1,4 +1,4 @@
-#[WIP]simpleRAG
+# [WIP]simpleRAG
 
 This repository contains simple RAG assistant which can fetch confluence pages, use it as context and answer without hallucination.
 
@@ -24,10 +24,10 @@ Step 3: Create .env file in simpleRAG folder with following details
 
 ```
 CONFLUENCE_URL=<confluence url>
-USER_NAME='<your user name>'
-API_TOKEN='<Confluence API token>'
-TITLE="<PAGE title>"
-SPACE="<YOUR CONFLUENCE SPACE>"
+USER_NAME=<your user name>
+API_TOKEN=<Confluence API token>
+TITLE=<PAGE title>
+SPACE=<YOUR CONFLUENCE SPACE>
 ```
 
 Step 4: Install ollama
