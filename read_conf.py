@@ -30,6 +30,10 @@ confluence = Confluence(
 TITLE = os.getenv('TITLE')
 SPACE = os.getenv('SPACE')
 
+LANGUAGE_MAP = {'py': 'python',
+                'groovy': 'groovy',
+                'none': ''}
+
 def get_markdown_from_confluence() -> []:
     md_files = []
     if(confluence.page_exists(SPACE, TITLE, None)):
@@ -37,13 +41,17 @@ def get_markdown_from_confluence() -> []:
 	    page = confluence.scrap_regex_from_page(page_id, regex=".*")
 	    soup = BeautifulSoup('\n'.join(page),"html.parser")
 	    for strm in reversed(soup.find_all("ac:structured-macro")):
-		    #lang_str_raw = strm.find("ac:parameter")
-		    #if(lang_str_raw is not None and lang_str_raw.get("ac:name") == "language"):
-		    #	lang_str = lang_str_raw.get_text()
+		    lang_str_raw = strm.find("ac:parameter")
+		    lang = 'none'
+		    if(lang_str_raw is not None and lang_str_raw.get("ac:name") == "language"):
+		    	lang_str = lang_str_raw.get_text()
+		    	lang = LANGUAGE_MAP[lang_str]
 		    if(strm.get("ac:name") == "code"):
 			    code_raw = strm.find("ac:plain-text-body")
 			    pre = soup.new_tag('pre'); code = soup.new_tag('code')
-			    pre.string = code_raw.get_text() if code_raw else ''
+			    code['class'] = [f'language-{lang}']
+			    code.string = code_raw.get_text() if code_raw else ''
+			    pre.append(code)
 			    strm.replace_with(pre)
 
 	    md_content = md(str(soup), heading_style='ATX')
@@ -102,7 +110,7 @@ rag_chain = (
 )
 
 print(rag_chain.invoke(
-  "Summarize the page"
+  "pick some groovy examples"
 ))
 
 
