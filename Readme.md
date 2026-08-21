@@ -41,3 +41,4 @@ Step 5: run the read_conf.py
 ```
 python3 read_conf.py
 ```
+Note: langchain provides plugin to directly parse the confluence pages in form of Confluenceloader
